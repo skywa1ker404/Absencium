@@ -1,0 +1,295 @@
+working on it
+
+## 2026-10-28 (development)
+- Fixed: popups jumping up and leaving a gap when the keyboard opens on a low text field (the window now resizes for the keyboard).
+- Fixed: applying a style again, or after other styles, left raw markers in the note; styles now toggle off cleanly, replace each other where they should, and a line keeps one list, quote or heading prefix.
+- Changed: subject folder tabs are a floating pill at the bottom with a floating action button; Subjects and Syllabus add actions are floating buttons; the AI Hub button is a squircle; the topic filter opens from the subject name.
+- Changed: Home, Today, Trash and Subjects redesigned with tinted cards.
+
+## 2026-10-29 (development)
+- Changed: Home has a closed-by-default drawer for the subjects to watch under the bunk buffer card, a pinned Subjects button instead of the AI button beside the pill, and an Attendance popup (Present / Absent today and notes collected).
+- Changed: the subject folder uses the main navigation pill, which shrinks while scrolling, with a button that slides away; the list runs under the navigation bar.
+- Fixed: the Import an outline dialog buttons; the chosen day in the calendar now has a ring so it differs from a holiday; note previews no longer show leftover style markers.
+
+## 2026-10-29, later (development)
+- Removed: the pinned Subjects button beside the pill on Home.
+- Fixed: "Add today's notes" was cut off to "Add today's"; the buttons now wrap.
+- Changed: the extended buttons (subject folder tabs, Syllabus) fold to just their icon while you scroll down and unfold on scrolling up; the pill no longer shrinks on a page that cannot scroll.
+- Fixed: a colour or size on a whole heading or list line showed the hidden `## ` or `- `; styles go after the line's prefix, one pair per line over several lines. The character count counts what is shown.
+- Changed: the note's topic ("Uncategorized") is a dropdown; one solid topic menu with indented rows and a tick is used in the editor and the folder.
+- Added: Edit (rename and change the date) when one note is selected; the same selection on Study material (file under a topic, delete); list / card mode on Notes and Study material.
+- Changed: importing an outline reads only the chosen subject's syllabus (the AI is told the subject), shows a list to choose from, and never adds what is already there.
+- Changed: the Vault shows subject folders as equal gradient tiles with an icon chip.
+- Changed: empty pages spin slowly and morph every 5 seconds; study material opens inside the app; reading a document with the AI shows progress with Cancel and saves nothing if the AI cannot be reached; the Home chevron is larger.
+- Fixed: PDFs are read as small page pictures in batches (they timed out as one big upload); empty Home, Vault and folder show the morphing badge, now moving like the loading indicator; the attendance arrow no longer covers a pill.
+- Changed: PDFs are uploaded whole with a wavy progress line; Present / Absent / Total and the notes buttons sit side by side; the calendar entry type buttons have no emojis.
+- Appearance: theme mode, theme and presets are picture tiles with a one-line helper; Liquid Glass has its own preview.
+- AI: failures show a bar on every screen with Copy; HTTP 500/502/503/504 are retried; the provider's reason is logged; Groq PDF and picture-count limits are respected; upload progress redraws less.
+- Fixed: AI answers are formatted instead of raw Markdown; the ask bar is never behind the keyboard; blocks added from inside a code block go below it.
+- Attendance: hatched days off, Present / Absent / Total tiles, last-6-months capsule chart.
+- Syllabus: calmer layout; topic side panel in folders; import from one document and/or up to five pictures.
+- Attendance: scrollable month chart, swipe between months, no lines through glass day beads. Timetable: week strip and a highlighted current lecture.
+- Themes: Sage & Oxblood and Orchid & Ember presets. AI Hub: a chat.
+
+## 2026-10-31 (development)
+- Fixed: the syllabus import builds a proper nested tree and leaves out course details; rows are smaller; tapping a unit shows only that unit.
+- Fixed: "The provider's reply was empty." (Gemini thinking tokens used up the reply; empty replies are retried and explained).
+- Fixed: an AI error shows once, at the bottom, for 5 seconds, and swipes away left or right.
+- Fixed: the date picker in Edit entry, the absent-date choice, the "Kind of notes" layouts, image / table / style markers breaking when typing next to them, a random shape on empty pages, the folder pill on empty pages, the drafts pull-down inside a folder (that subject only), the shadow under the main button, rotation reset in the photo editor.
+- Changed: the AI Hub is now **Absencium AI**, a chat with a sidebar of chats, a model chooser, pin / rename / delete / share, edit and copy on your messages, and (only where you allow it) suggestions that change your timetable, exams, holidays, attendance, subjects and notes after you tap Apply.
+- Changed: every AI provider keeps its own API key; AI & Integrations lists your providers, tests a connection and switches in one tap.
+- Changed: sharing a note offers PDF (with a Themed PDF toggle) and a greyed-out Sharewave.
+
+## 2026-11-01 (development)
+- Changed: Absencium AI answers keep being written when you open another chat, leave the screen or close the app (a small "AI answers in progress" notification shows only while one is being written). A finished answer you have not seen shows a dot in the chat list.
+- Changed: Absencium AI is a general assistant first: it no longer limits itself to your app data, answers in depth, and writes notes at the length you ask in the app's own note format (long notes come from the note writer, not a short chat reply).
+- Added: optional Web search with sources (Gemini, Claude, OpenRouter), optional Thinking, optional Memory across chats (view, edit, delete), assistants with presets and import / export, study mode difficulty, files in a question (pictures, PDFs, text, recordings, videos, notes), Retry with another model, Continue, Archive, Save as note, token usage per provider, extra API keys per provider with automatic switching when one hits its limit.
+- Changed: new chat screen, full-screen chat list and "+" sheet after the reference screenshots.
+- Planned: a notification when an answer is ready while you are elsewhere; tapping it opens that chat (see TODOList 5.6).
+
+## 2026-11-01 (development)
+- Fixed: Absencium AI greeting no longer overlaps the suggestions; chat text no longer runs under a solid block behind the bars; the sidebar slides in from the side and cannot be clicked through; the model chooser is a compact sheet and the provider pills no longer glitch; "needs attention" is no longer said for subjects at or above the required percentage.
+- Fixed: `{color:...|text}` no longer shows as raw text in notes and AI chat (missing closers are repaired as the AI writes, when a note loads and when it is shown).
+- Changed: the empty chat page offers an incognito chat (not saved, no memory) instead of the new-chat icon; the thinking glow became the loading shape; "Send a note" is a compact picker like the Vault, also for study material.
+- Added: the AI can ask to read the content of a note or study material; nothing is sent until you approve the card.
+- Added: empty-page indicators on the Drafts popup and the Search page; reading mode Search finds words in the note with a separate AI icon; selecting text no longer scrolls the page to the top.
+- Docs: reference pictures and feature list for Absencium AI in `docs/ui overhaul/Ai/Generical-reference/`; `CURRENT.md` merged into `TODOList.md`.
+
+## 2026-11-02 (development)
+- Fixed: a crash when an AI answer or note contained a colour tag (Android's regex engine rejects a bare `}`).
+- Fixed: the answer now says when another provider answered because yours was at its limit; a limit rests a key for one minute, not ten.
+- Fixed: OpenRouter web search no longer fails with HTTP 402 on an account without credits; the question is answered without it and web search turns itself off for that chat.
+- Fixed: the header overlapping the chat text; the "+" sheet's Notes tile wrapping.
+- Changed: the AI answers like a person (answer first, no openers or closing offers, length follows the question); chat history sent to the AI is capped and shortened so a long chat costs less; thinking runs at Medium effort.
+- Changed: when the AI reads a note or material you approved, the result goes to it directly instead of appearing as a message.
+- Added: the AI links notes, study material and subjects by name; tapping a link opens it.
+- Added: quizzes are interactive (multiple choice, true or false, typed answers) with a score and a review of the missed questions.
+- Removed: every shadow in the app (menus, buttons, bars, sidebar, glass).
+- Fixed: Remove provider did nothing; it now removes the key, URL and model, and another provider takes over when it was in use.
+- Fixed: a plain "hi" cost about 3.5k tokens; app data, the actions format, quiz format and note rules are only sent when the conversation needs them.
+- Changed: the AI & Integrations page is grouped lists with short rows, an empty state, and a searchable provider picker; the model title and chooser are smaller.
+- Added: several API keys per provider; choose the one in use, the others take over at a limit.
+- Changed: the AI only receives the parts of your app data, and only the action, quiz and note formats, that your messages call for.
+- Fixed: a quiz appearing as raw JSON in a code block; the page showing through behind the title bar.
+- Changed: the AI's fixed instruction is about half as long, and the full weekly timetable is only sent when you ask about the week.
+- Added: Response mode (Efficient, Balanced, Maximum quality) in AI & Integrations; the app now works out locally what a request needs before asking the model.
+- Added: each answer shows the tokens the provider reported for it.
+
+## 2026-11-03 (development)
+- Added: web search for every AI provider (the app searches DuckDuckGo with your question's words and shows the sources); Gemini still searches by itself.
+- Added: switch a provider off without deleting it; a pasted API key suggests its provider; keys show when they are resting after a limit.
+- Fixed: a deleted provider stayed in AI & Integrations until you left and came back; asking the AI to save its last answer as a note now saves exactly that answer.
+- Fixed: web search reporting "limit reached" on a Gemini key that had tokens left; every model now uses the app's own web search.
+- Changed (branch Absencium-ai): chat requests now go through the LastChat provider layer (OpenAI, Claude, Google); your keys, failover, response modes, quiz, links and notes work as before. The ported code no longer writes your questions to the system log.
+- Changed (branch Absencium-ai): AI web search now uses LastChat's keyless search, which picks sources by question type (news, weather, encyclopedia) and shows a quick answer when there is one; the old DuckDuckGo search is the fallback.
+- Changed (branch Absencium-ai): Absencium now needs Android 9 (API 28) or newer, because the embedded LastChat chat needs it.
+- Changed (branch Absencium-ai): AI & Integrations shows only the AI switch and providers; response mode, what AI can use, token counts, images and integrations are under a closed Advanced section. In a provider, the API URL and API style are under Advanced too (open for a custom provider).
+- Changed (branch Absencium-ai): LastChat's chat app (chat screen, input bar, attachment menu, pickers, settings, export) is now built into Absencium as its own module, without its cloud, update, web-server, widget, workspace and on-device-model parts; AI & Integrations has a "LastChat chat" row that opens it. It keeps its own chat database and settings.
+- Fixed (branch Absencium-ai): builds ran out of memory and took 27 minutes; build memory is raised and the unused debug build of the chat module is skipped.
+- Changed (branch Absencium-ai): there is now one AI, Absencium AI. Every AI button opens the same chat, and the old AI hub, provider screens and key vault screens are gone. Pick your provider, key and model inside Absencium AI; the note writer, syllabus import, text from files and homework use that same choice.
+- Added (branch Absencium-ai): Absencium AI can look up and change your app: subjects, notes, timetable, exams, holidays, attendance and syllabus. Looking things up needs no tap; every change, and reading a whole note, waits for your approval, and deleted items go to the Trash.
+- Changed (branch Absencium-ai): the chat uses your theme (Default, Monet, Liquid Glass, presets) and the 90 Hz cap, so it looks like the rest of the app.
+- Changed (branch Absencium-ai): development builds contain arm64 only, so the APK is far smaller; stable builds are one APK per processor type.
+- Fixed (branch Absencium-ai): the assistant is now called Absencium AI instead of "Generical" and knows it lives inside Absencium, not LastChat; existing chats keep working.
+- Added (branch Absencium-ai): Absencium AI can see your Vault: notes, drafts, attachments (with the text read from them) and study guides, and can move a note between Active, Finished and Draft after you approve.
+- Fixed (branch Absencium-ai): Absencium AI no longer adds duplicate lectures, exams or notes, no longer undoes an attendance mark by marking it twice, checks dates against the weekday, and puts a syllabus into the Syllabus (new tool) instead of a note.
+- Changed (branch Absencium-ai): Absencium AI follows your theme more closely: Liquid Glass wallpaper behind the chat, the morphing loader instead of plain spinners, no shadows, and the chat's own theme settings are replaced by the app's Appearance.
+- Added (branch Absencium-ai): Absencium AI shows a bulk change as one plan you approve once, and AI settings, Advanced, has "Do without asking" switches for subjects, notes, timetable, exams, holidays, attendance and syllabus (deleting always asks).
+- Fixed (branch Absencium-ai): asking Absencium AI to add to a note now adds to the existing note (or the one you just had open) instead of creating a new one, and the chat reports exactly what was saved.
+- Changed (branch Absencium-ai): chat notes, Generate Notes and homework use one formatting rule: tables, colours, highlights, formulas, checklists and headings appear only where the content needs them, not in a fixed layout.
+- Removed (branch Absencium-ai): the old built-in AI chat code, its memory, assistants and background service, now that Absencium AI does all of it.
+- Fixed (branch Absencium-ai): the approval card for Absencium AI changes now shows what will be added or changed in plain words (every step of a plan), not cut-off technical text.
+- Added (branch Absencium-ai): a tick box for every step of an Absencium AI plan (untick to skip it), and "Ask Absencium AI" in the note editor and reading menus, which lets "this note" mean the note you are in.
+- Added (branch Absencium-ai): an empty Absencium AI chat offers suggestion chips built on your phone from your own data: the next exam, the subject furthest under your attendance target, today's lectures and the note you just had open.
+- Fixed (branch Absencium-ai): with Liquid Glass on, the solid white or black band behind page titles is gone in the app and in Absencium AI; titles sit on a faint glass veil over the wallpaper.
+- Changed (branch Absencium-ai): the new-chat screen opened from "Ask Absencium AI" shows the same data-based chips; the Absencium AI avatar follows the theme colours.
+- Changed (branch Absencium-ai): the chat drawer shows your Absencium profile (name and avatar style); the name also replaces the chat's own user name in prompts.
+- Changed (branch Absencium-ai): with Liquid Glass, page headers are a blur of what scrolls under them in the page colour, dissolving at the lower edge (Home, Vault, Calendar, settings pages, note editor); other themes keep the solid fade.
+- Changed (branch Absencium-ai): frosted popups are lighter in light mode and blur harder; in Absencium AI the input bar, chips and approval card blur the messages behind them under Liquid Glass, and the drawer is a translucent pane over a blurred page.
+- Changed (branch Absencium-ai): the gear in Absencium AI opens Absencium's own AI settings page: the main list holds Open Absencium AI, Default models, Providers and keys, Assistants and Web search; one closed Advanced section holds Plugins, Skills, Voice, Android integration, Chat storage and backup, Do without asking, pictures and Momentum.
+- Changed (branch Absencium-ai): Imagine is hidden in the chat drawer until "Generate images (Imagine)" is switched on in AI settings, Advanced (off by default); Statistics stays.
+- Changed (branch Absencium-ai): the profile is a full page (not a popup) in the Settings card style: avatar with the attendance ring, name, course, year and college (kept on the phone), overall attendance with the skip or attend count, each subject's attendance log, syllabus progress, next exams, Vault counts, and shortcuts to Absencium AI and Settings.
+- Changed (branch Absencium-ai): opening Absencium AI grows in with a springy fade instead of a cut.
+- Changed (branch Absencium-ai): Settings, General, Appearance, Storage & Data, Absencium AI and Profile open with a large centred title that scrolls away into the bar title; the Settings hub groups its entries as joined cards (large outer corners, small where they meet) like the chat's settings.
+- Fixed (branch Absencium-ai): chat settings pages (models, providers, assistants, search, plugins and the rest) use see-through glass cards under Liquid Glass; the Topics panel in a subject is frosted glass; the chat's collapsed header is a veil that dissolves instead of a solid black band.
+- Fixed (branch Absencium-ai): opening a chat settings page from AI settings slides in, and Back slides it out and returns straight to AI settings (no chat flash in between, no double animation).
+- Changed (branch Absencium-ai): Profile redesigned: one centred card (avatar with ring, name, course · year · college, Edit opens the fields in place), three number tiles, one attendance card and one syllabus card with a bar per subject, next exams, and joined shortcuts.
+- Fixed (branch Absencium-ai): Liquid Glass now applies at the theme level: every surface on a screen (cards, tiles, lists, plain Surfaces) is see-through over the wallpaper, not only the screens fixed one by one; dialogs, menus and popups keep solid colours so text stays readable; the chat's dropdown menus are solid too.
+- Changed (branch Absencium-ai): Absencium AI opens as a layer inside Absencium's own window (no second activity): it grows in over the page with a spring and Back returns to the same page, with the same theme, wallpaper and system bars; the chat's settings gear and settings rows return to the app's AI settings without leaving the window. Notifications, the share sheet and the assistant overlay still open the chat in its own screen.
+- Changed (branch Absencium-ai): less text on pages: explanatory hints removed (Appearance, AI settings, Syllabus, Calendar, Licenses, Test Lab, Onboarding, Storage) and row subtitles shortened or dropped on Settings, General, AI settings, Appearance, Onboarding, About, Profile and Trash; errors, loading and empty states keep their text.
+- Changed (branch Absencium-ai): one forward and back animation in Absencium and Absencium AI, one section-title style, AI settings and Profile redesigned, wording made shorter and more professional across screens.
+- Changed (branch Absencium-ai): AI notes are planned first: a short step decides which parts the topic needs and only those are written, so tables, comparisons, revision lists and common mistakes appear only where they belong; a full note contains only the note, never questions and answers.
+- Changed (branch Absencium-ai): Generate AI Notes: the tables and previous-year-question switches are gone; each kind of notes has its own size setting (length, detail, size, question bank size, time you have, record); course, year or semester is taken from the Profile with a menu, a clear button and free typing; Solve Homework keeps only the question, photos, course and picture options.
+- Added (branch Absencium-ai): AI actions folder on the chat's Statistics page listing notes, homework and chat changes with what was typed or chosen, a preview of the result and an Open button to the page it belongs to.
+- Added (branch Absencium-ai): Vault option in the chat's attach menu to link a note, syllabus or material by reference without uploading it.
+- Changed (branch Absencium-ai): every remaining LastChat name in the code and app is now Absencium AI (module folder, classes, files, resources, scheme, export formats, visible text); credits stay in the Licenses and THIRD_PARTY_NOTICES.md only; an existing chat database is moved across so chats are kept.
+- Added (branch Absencium-ai): Profile has a Syllabus button opening one page with every subject's syllabus and all the features of a subject's syllabus page.
+- Added (branch Absencium-ai): Absencium AI tools to edit, move and delete a syllabus topic and to read the text of a Vault material (the student approves each read); the tools are listed in category folders in the assistant's Tools tab.
+- Changed (branch Absencium-ai): the AI actions folder now lists hidden Absencium AI chats, one per action, like the normal chat list; they can be opened and read but not written to (the prompt field says Read only).
+- Changed (branch Absencium-ai): Add Entry notes and homework are made by Absencium AI in a hidden chat that saves the note itself, instead of a separate AI path.
+- Added (branch Absencium-ai): an Excused attendance status (a medical or approved absence) in the day sheet; like Cancelled it is left out of the percentage.
+- Added (branch Absencium-ai): Absencium AI tools to list and restore Trash items, move, duplicate and bulk move or delete notes, view a month of the calendar, mark attendance over a range of days, and filter the timetable by room; exams show days left.
+- Changed (branch Absencium-ai): syllabus outline import, holiday and exam import, text from photos and the editor's AI requests are now hidden Absencium AI chats listed in AI actions, instead of separate AI calls.
+- Added (branch Absencium-ai, CI green `43140074665`): Study Tools page (icon beside Profile) with quick timers, Grades & GPA, Attendance insights, Flashcards with spaced review, To-do and your own events, and Export & share (`.ics`, CSV, PDF report).
+- Added (branch Absencium-ai, CI green `43140074665`): Reminders settings (all off until chosen) for lectures, exams, your own events and low attendance, using one low-battery alarm that is set again after a restart.
+- Added (branch Absencium-ai, CI green `43140074665`): lecture types in the timetable, exam marks and pass marks, history of earlier note texts (last 20) with Restore in the note editor, and Absencium AI tools for flashcards, to-dos and events. The database is now version 5.
+- Changed (branch Absencium-ai, CI green `43003913457`): Absent is a split button with Excused inside; the read-only AI action chat hides Edit, Fork, Delete and Regenerate; models that cannot read images say so plainly; the app is 43.8 MB instead of 74.1 MB.
+- Changed (branch Absencium-ai, CI green `43202471499`): Study Tools and the calendar page redesigned (hero summary card, pastel tiles, shape badges, week strip, timeline, to-do progress).
+- Fixed (branch Absencium-ai, CI green `43203890335`): "Ask Absencium AI" in a note's menu opens the AI hub with the note linked in the message box.
+- Fixed (branch Absencium-ai, CI green 43801246123): the top Back button of the AI hub and its settings leaves the chat for the app when nothing is left to go back to.
+- Fixed (branch Absencium-ai, CI green `43284989972`): the top Back button of the AI hub and its settings now leaves the chat for the app.
+- Changed (branch Absencium-ai, CI green `43351210596`): Absent is one button again; Excused is a chip beside Notes collected once Absent is chosen. The chat's first-run provider setup no longer shows inside the app. An AI action's long answer that was cut off is continued automatically.
+- Changed (branch Absencium-ai, CI green `43351276080`): AI action chats show only the request, not the fixed instructions.
+- Changed (branch Absencium-ai, CI green `43351644567`): a Vault link attached in Absencium AI is shown as an attachment tile (note, syllabus or material) in the message box and in the sent message.
+- Changed (branch Absencium-ai, CI green `43351770960`): Home, Attendance and Vault slide forward and back like the AI hub's pages.
+- Changed (branch Absencium-ai, CI green `43352041917`): every dialog opens with one spring grow and fade and resizes smoothly; the syllabus topic pickers (File under a topic, Add Entry) are one collapsed tree with arrows at the left. An earlier run, `43351839821`, failed on a missing `getValue` import in `SyllabusPicker.kt` and was fixed in the next commit.
+- Changed (branch Absencium-ai, CI green 43635689148, Batch 44): the Profile tabs are now Overview, Academic and Insights, built from data the app already has (attendance, syllabus, goals, exams, timetable, notes, study time); sections that need new features are listed as TODO row 44.14.
+- Changed (branch Absencium-ai, CI green 43635689148, Batch 45): fixed the stacked cards in Appearance; Styles are picture tiles; Pixelated has its own pixel font, stair-step corners and bevelled buttons; icons are dotted in Dot matrix; Edit profile has department and attendance target; the Profile banner drifts and every part links to its page; the exam sheet is redesigned; Ask AI in the note editor opens a new chat; Word and text-like files can be attached to the AI.
+- Changed (branch Absencium-ai, CI green 43635689148, Batch 44): one topic sheet everywhere; AI Vault link tabs; profile picture in the top bar and AI drawer with the AI's avatar card; Vault access approval Auto or Manual; round floating buttons in the hub settings; Python/Workspace traces removed; original Home pill restored; popup opening no longer squeezes content.
+- Added (branch Absencium-ai, CI green `43551343493`): one Style setting (Default, Liquid Glass, Pixelated, Dot matrix) with a first Dot matrix theme using the bundled Doto font.
+- Changed (branch Absencium-ai, CI green `43485589374`): a Vault note or syllabus tile in an AI message opens that note or syllabus.
+- Changed (branch Absencium-ai, CI green `43431495994`): the Profile page is remade (banner, cookie-shaped picture, Overview / Statistics / Subjects tabs, heat-map, subject tiles, small AI and Settings icons).
+- Changed (branch Absencium-ai, CI green `43431858151`): the main Syllabus page lists each subject as a folder that opens its syllabus page; full-screen popups open with the same spring motion.
+- Added (branch Absencium-ai, CI green `43352206487`): Edit profile page with a cropped profile picture; course and year are saved together as one line.
+- Changed (branch Absencium-ai, CI green `43386351738`; round buttons on the other screens green `43386616561`): on Home, Attendance and Vault the round buttons sit beside the navigation pill at the same height with search above, and the pair stays centred. The run `43352325474` failed on a missing `Row` import in `MainScreen.kt` (`MainScreen.kt:375 Unresolved reference 'Row'`), fixed in `f886c0c`.
+- Changed (branch Absencium-ai, CI green `43696804961`, Batch 45): Pixelated and Dot matrix go further: block switch, segmented slider and block progress bars; dotted progress bars and a dot spinner; the header A and name follow the style; polished dot icons; round buttons and cards use the pixel shape; the Appearance preview and style tiles show these controls; a Bottom bar setting (Floating as before, or Anchored with an optional label under every icon, shown only when Anchored).
+
+- Added (branch Absencium-ai, CI green `43746751146`, Batch 45): Settings > AI keeps AI action history for 7, 30, 90 days or for ever and has "Clear all now"; one Haptics switch in Settings > General silences vibration in the app and the AI hub.
+- Fixed (branch Absencium-ai, CI green `43747088034`, Batch 45): the profile emoji picker no longer crashes; the avatar card has a web address option (downloaded once, cropped, kept on the phone).
+- Changed (branch Absencium-ai, CI green `43747088034`, Batch 45): smaller app: placeholder images as WebP, fonts cut to Latin and common symbols, library translations limited to the six app languages.
+- Changed (branch Absencium-ai, CI green `43747770122`, Batch 45): AI action prompts are shorter and built only from what the request needs; the chat of an AI action shows a short title instead of the whole brief; Planner and Flashcards AI buttons keep their tools; action chats use a short thinking budget.
+- Changed (branch Absencium-ai, CI green `43748189157`, Batch 45): the AI hub Settings no longer lists Prompt injections, MCP servers, Android integration, About, Developer, Text to speech or RP optimisations (stage 1 of removing them); the app's AI settings page lost the matching links.
+- Changed (branch Absencium-ai, CI green `43748700816`, Batch 45): Pixelated and Dot matrix: every circle in the app follows the style, gauge arcs become blocks or dots, and the header fades into the page so scrolled content does not run into the wordmark.
+- Removed (branch Absencium-ai, CI green 43801246123, Batch 45): the AI hub's Android integration, Developer and About pages with the text-selection and assistant-overlay code behind them; the Licences screen now carries the AI hub's AGPL-3.0 credit, source links and licence text.
+- Removed (branch Absencium-ai, CI green 43937836248, Batch 45): the AI hub's Role-play features (lorebooks, prompt injections, RP optimisations, character-card import and export, their chat pickers and indicators and the generation code behind them), the unused metadata-extractor library and the strings only they used; assistant export now writes the Absencium AI bundle only.
+- Removed (branch Absencium-ai, CI green 44042869049, Batch 45): the AI hub's Skills and MCP servers (pages, pickers, generation hooks, OAuth redirect, import/export, backup option), the MCP SDK and ktor libraries and the strings only they used; the app gets smaller.
+- Removed (branch Absencium-ai, CI green 44225614687, Batch 45): the AI hub's Text to speech (all providers, settings and provider pages, speaker button, voice picker, autoplay, read-aloud tool, TTS text filter, stored TTS API keys) and the strings only it used; dictation is unchanged.
+- Changed (branch Absencium-ai, CI green 44268786309, Batch 45): the AI hub settings now have one Advanced page (Fonts, UI customisation, Search providers); the leftover role-play text-colour rules were removed from the markdown renderer.
+- Fixed (branch Absencium-ai, CI green 44274532355, Batch 45): the Absencium AI screens now take the Pixelated style's stair-step corners (cards, bubbles, buttons, fields, sheets, chips and circles) instead of always staying round.
+- Changed (branch Absencium-ai, CI green 44277091781, Batch 45): inside Absencium the AI Fonts page shows only the code font; the text font and size come from the app's Appearance.
+- Fixed (branch Absencium-ai, CI green 44444232661, Batch 45): the Absencium AI switches, sliders, progress bars and loaders now follow the app's Pixelated and Dot matrix styles.
+- Added (branch Absencium-ai, CI green 44448802700, Batch 45): in the Dot matrix style switches and sliders are drawn with dots (a row of dots and a round thumb), in the app and in Absencium AI.
+- Changed (branch Absencium-ai, CI green 44450565097, Batch 45): Reminders is now one Notifications page that also holds the AI chat's "tell me when an answer is ready" choice; the duplicate switch in the AI settings is hidden inside Absencium.
+- Added (branch Absencium-ai, CI green 44502640298, Batch 45): Storage & Data lists every part a backup holds with its item and file counts and an approximate size (first step of choosing what to back up; the switches follow in the next update). A unit test now fails if a database table is not in any backup part.
+- Added (branch Absencium-ai, CI green 44697940158, Batch 45): choose what to back up. Every part has a switch with its size, with presets (Everything, Light no media, Data only, My choice); the backup file lists the parts it holds and leaves out the rest. Older backups still restore.
+- Added (branch Absencium-ai, CI green 44722985367, Batch 45): restore only some parts of a backup. The chosen parts replace the same parts on the phone and everything else stays; a problem rolls the restore back and says why.
+- Added (branch Absencium-ai, CI green 44735967611, Batch 45): Merge when restoring part of a backup. It adds what is missing, keeps the newer version of what is on both phones' copies, and never deletes.
+- Changed (branch Absencium-ai, CI green 44739914259, Batch 45): Absencium AI chats, settings and keys are now parts of the one backup in Storage & Data (keys only in a password-protected file); the separate backup page in the AI settings is hidden.
+- Docs (Batch 45): PRIVACY.md describes the choosable backup, what a file holds and when AI keys are included.
+- Fixed (branch Absencium-ai, CI green 44854414076, Batch 45): in the Pixelated style round things are now circles made of square pixels (not squares); Home shows one exam banner instead of one per exam, exam tiles lead with the subject and no longer cut it off, and the greeting is smaller.
+
+## 2026-11-22 (development)
+- Fixed: circles and pills in the Pixelated style had rough, chunky edges; they are now made of finer pixels so they look smooth while still pixelated.
+- Changed (branch Absencium-ai, CI green 44983609146, Batch 45): the small pills on Home and Profile are now the same component as the stat pills, so every style (including Liquid Glass) reaches them the same way.
+- Fixed (branch Absencium-ai, CI green 44985457691, Batch 45): the Providers and keys bar in Absencium AI is now the same pill as the home screen's, in every style (it was a separate near-square bar in Pixelated).
+- Changed (branch Absencium-ai, CI green 44986880186, Batch 45): one pill-background helper is used by 71 small pills and chips across the app, so style changes reach them all from one place.
+- Changed (branch Absencium-ai, CI green 45162139278, Batch 45): Add subject, Rename subject and the Syllabus text dialogs are now one shared dialog, so they look and behave the same.
+- Changed (branch Absencium-ai, CI green 45164451066, Batch 45): the AI hub uses one section header style on its settings pages and sheets.
+- Added (branch Absencium-ai, CI green 45164675923, Batch 45): the anchored bottom bar slides off the bottom while scrolling down and returns on scrolling up; its buttons drop down with it.
+- Changed (branch Absencium-ai, CI green 45168490581, Batch 45): the two memory test screens in Absencium AI use one query row and one result card, so they look and behave alike.
+- Removed (branch Absencium-ai, CI green 45172773381, Batch 45): the ChatBox and Cherry Studio import from the AI hub (owner decision); it had no entry since the hub Backup page was hidden.
+- Fixed (branch Absencium-ai, CI green 45172996781, Batch 45): the New form in My Calendar now sits in the popup card with the dimmed background, so the calendar page no longer shows through it.
+- Removed (branch Absencium-ai, CI green 45177219504, Batch 45): the leftover Text to speech tool option from the AI hub (owner decision).
+- Fixed (branch Absencium-ai, CI green 45177264701, Batch 45): round buttons in the Pixelated style (Edit exam, Delete, Save and others) have one clean outline instead of a double ring.
+- Fixed (branch Absencium-ai, CI green 45310004834, Batch 45): the Home quick-action tiles (Attendance, Timetable, Absencium AI) use the style-aware rounded shape for their press area; a code search found no other screen calling the plain Material switch, slider or progress widgets.
+- Changed (branch Absencium-ai, CI green 45363231691, Batch 45): buttons in Absencium AI follow the Pixelated style (pixel circle, one outline) like the app's buttons.
+- Changed (branch Absencium-ai, CI green 45364919366, Batch 45): the Appearance preview is playable (switches, slider, chips, buttons and tabs respond) and follows the chosen theme and style live; nothing it does is saved.
+- Removed (branch Absencium-ai, CI green 45384570035, Batch 45): the camera QR scanner in Absencium AI (ML Kit barcode, Quickie, CameraX core); a provider is still imported from a QR picture. The APK is 3.5 MB smaller (25.6 MB, arm64 dev).
+- Removed (branch Absencium-ai, CI green 45386504337 and 45607166373, Batch 45): about 6,000 lines of code nobody called: 45 unused composables and pages in Absencium AI and 94 unused helper functions in the hub and app. No change in behaviour or APK size (the optimized build already left them out).
+- Changed (branch Absencium-ai, CI green 45609900091, Batch 40.1): text fields share one input style (shape, label, error, clear button, keyboard) across the app and Absencium AI.
+- Changed (branch Absencium-ai, CI green 45612371095, Batch 40.5): messages appear as one toast in the Undo bar's style instead of the system toast (voice input, About, Vault).
+- Added (branch Absencium-ai, CI green 45614652202, Batch 40.4): swipe a timetable row left to delete it; the row follows the finger, the red layer and bin grow, a haptic marks the point of no return and the row springs off or back (the delete goes to the Trash with Undo).
+- Added (branch Absencium-ai, CI green 45616735601, Batch 40.7): empty states can show tappable suggestion pills (used on Search) and the empty Vault sits in a soft card.
+- Added (branch Absencium-ai, CI green 45666674777, Batch 40.4): swipe left to delete exam rows and active notes, like the timetable rows; every delete still goes to the Trash with Undo.
+- Changed (branch Absencium-ai, CI green 45666674777, Batch 40.5): the note editor's save state shows a coloured dot and a word that swap with a spring (Saving, Saved, Not saved yet, Could not save).
+- Changed (branch Absencium-ai, CI green 45764870834, Batch 40.6): Trash, Changelog, About and Syllabus overview have the large collapsing title like Settings.
+- Changed (branch Absencium-ai, CI green 45770970730, Batch 40.8): shorter helper lines on the empty Syllabus, Edit profile and the text-size slider; errors, loading and empty states keep their text.
+- Changed (branch Absencium-ai, CI green 45772488811, Batch 40.6): Subjects has the large collapsing title.
+- Changed (branch Absencium-ai, CI green 45774072015, Batch 40.7): empty Home, folder, Subjects, Syllabus overview and Trash show their empty state in the same soft card as the Vault.
+- Changed (branch Absencium-ai, CI green 45938881815, Batch 40.7): the empty Syllabus page and the empty Syllabus and Study material tabs of a subject use the soft empty-state card.
+- Added (branch Absencium-ai, CI green 45941237493, Step 6.1): the lecture popup has an optional Teacher field when adding or editing a lecture; it shows on the timetable row.
+- Changed (branch Absencium-ai, CI green 45941237493, Step 6.2 to 6.4): the lecture popup picks the start time and the duration with wheel pickers (12 or 24 hour as the phone uses) and the subject from a dropdown; no duration means a lecture of 1 hour.
+- Fixed (branch Absencium-ai, CI green 45950825004, Step 6.3): the duration and time wheels now report their value as soon as a number reaches the centre.
+- Changed (branch Absencium-ai, CI green 45950825004, Step 6.5): adding a lecture is one card with day chips (one day, several or every day), quick duration chips, a start time and duration filled in from the day's last lecture, and an overlap warning.
+- Added (branch Absencium-ai, CI green 45950825004, Step 6.14): Home's Next up card opens the lecture's details; the AI chat sees and can set a lecture's teacher and type.
+- Changed (branch Absencium-ai, CI green `45991346850`, Step 6.5): Add a lecture is a button that opens its own page in the timetable popup instead of a dropdown card.
+- Changed (branch Absencium-ai, CI green `45991346850`, Step 6.15): Add exam and Add holiday forms: close button, quick title names, subject dropdown, quick dates, One day or Several days with a day count.
+- Fixed (branch Absencium-ai, CI green `45991346850`, Batch 31.9): AI holidays can run over several days, be edited and removed as a break; bulk plans keep every field of each step and hold up to 100 changes; the AI thinks less before simple changes (new assistants start at Medium thinking).
+- Changed (branch Absencium-ai, CI green `45991346850`): the time wheels redraw instead of recomposing while they scroll; the link-note list has stable keys.
+- Added (branch Absencium-ai, CI green `46061949231`, Step 7.11 / 19.29): the Attendance tab lists each subject as a tinted row with its percentage, a striped bar (solid attended part, hatched rest, goal tick) and how many lectures can still be missed or must be attended; tapping a row sets that subject's own attendance goal (General, 60 to 90 %).
+- Added (branch Absencium-ai, CI green `46135473111`, Step 6.13): the timetable page has a search field that finds lectures by subject, room, teacher or type across the whole week; results are grouped by day and can be edited or swiped away like the day view.
+- Changed (branch Absencium-ai, CI green `46135473111`, Batch 31.9): the AI knows the new features. `get_attendance` and `app_overview` now give each subject's goal, whether it is the subject's own, how many lectures can still be missed and how many must be attended to reach it; `get_timetable` takes a `search` (subject, room, teacher or type); `set_subject_goals` can send a subject back to the general goal with 0; the prompt tells it about per-subject goals and lecture teacher and type. A goal of 100 % no longer divides by zero in the margin maths.
+- Changed (branch Absencium-ai, CI green `46135473111`, Batch 31.9): the AI knows the new Add exam and Add holiday pages. `add_exam` and `update_exam` take notes (what the exam covers) and a priority, and `update_exam` can also change the subject and weightage; `add_holiday` and `update_holiday` take auto_skip and a priority; `list_exams` and `list_holidays` show them.
+- Added (branch Absencium-ai, CI green `46135473111`, Step 7.1): unit tests for the attendance maths (zero lectures, held and cancelled counts, overall, can-miss and must-attend margins, a 100 % goal).
+- Added (branch Absencium-ai, CI green `46135473111`, Step 7.11): the Attendance day panel has All present and All absent buttons for a past or today date that has two or more subjects.
+- Added (branch Absencium-ai, CI green `46135473111`, Step 8.6): the lecture details sheet has an expandable Next lectures list (up to five, tap one to open it) and shows the subject's own attendance goal.
+- Added (branch Absencium-ai, CI green `46135473111`, Step 9.7): a Coming up popup (Attendance tab > Coming up) shows lectures, exams and holidays for the coming days on one list, two weeks at first and two more with Show more.
+- Added (branch Absencium-ai, CI green `46137908865`, Step 9.3 / 9.7): Export & share can import an .ics calendar file into your own events with a preview and duplicate skipping; unit tests for the parser.
+- Added (branch Absencium-ai, CI green `46160222093`, Step 10.16): the three-dot menu of a syllabus unit, chapter or topic has Write notes with AI; the notes are saved in the subject's Vault under that node.
+- Changed (branch Absencium-ai, CI green `46160222093`, Step 10.18): "File under a topic" is now "Link to a topic" in the note menu, the note editor, the topic sheet and the picker; a syllabus row says "N linked here" and an empty topic says "No notes are linked to this topic".
+- Changed (branch Absencium-ai, CI green `46160222093`, Batch 40): clearer names. One name for the attendance target everywhere (Attendance goal); Timeline is now Coming up; Finished / Written Notes is Finished notes; Guides and PDFs in search is Study material; Focus Guard grace timer is Time away allowed; the My Calendar page is titled To-do & upcoming like its card; Add to Text Notes is Add to notes; Edit subjects in the Vault menu is Manage subjects; New Entry is New entry.
+- Changed (branch Absencium-ai, CI green `46160222093`, Batch 40.16): the first-run setup is rebuilt around filling the app in: an illustrated welcome, About you (name, course, year), Look, Notes folder, Attendance rules, Your subjects (typed or one-tap suggestions) and Your timetable (subject, days, time, length, room), then the optional AI and modules. Skipping from the attendance page on finishes the setup.
+- Changed (branch Absencium-ai, CI green `46288717085`, Batch 40.16): the setup pages follow Settings without copying whole pages. About you is the full Profile editor (avatar, name, course, year, college, department; autosaves). Look is the original tile page, improved: Style, Text size and Corners tiles, picture tiles in the panels, a "suggested for this phone" quality hint, the opened panel scrolls into view, a live preview and Reset the look. Attendance rules keeps the goal and weekends. AI Features shows the providers already set up like the Model Providers page and the four Absencium AI cards that open the real pages (the first guided setup is removed; its cards overlapped). The "Your classes" stage label no longer wraps onto two rows and the step dots are narrower.
+- Changed (branch Absencium-ai, CI green `46229428363`, Batch 40.15): the Vault buttons "Add entry" and "New entry" are now "Add note" (button, page title, empty-folder text, Drafts text, Frosted popups line).
+- Changed (branch Absencium-ai, CI green `46288717085`, Batch 46 quality of life, first part): dialogs that ask for a name focus the field and Done confirms; text fields start sentences with a capital; changing or clearing an attendance mark, and All present / All absent over earlier marks, offer Undo ("Changed from present to absent"); the Attendance tab button is "Add exam or holiday" again (it had been renamed "Add note" by mistake) and the Vault trash message says "Note".
+- Changed (branch Absencium-ai, CI green `46290353523`, Batch 46 quality of life, second part): to-do items swipe to delete with Undo and read "Due tomorrow" / "3 days late"; deleting a flashcard offers Undo; a syllabus status change that overwrote its children offers Undo; the add-topic dialog has "Add another".
+- Changed (branch Absencium-ai, CI green `46361938910`, Batch 46.7 / 46.8): the setup follows Pixelated, Dot matrix and Liquid Glass on its shapes and popups; tapping an item in the Trash shows what it holds, with Restore and Delete for good.
+- Changed (branch Absencium-ai, CI green `46363770250`, Batch 46.9): the focus timer keeps the screen on while it runs and vibrates when a round or break ends; the Search field has a Search key that closes the keyboard; the Trash has Restore all.
+- Changed (branch Absencium-ai, CI green `46373714003`, Batch 46.10): Dot matrix dark is easier on the eye: lighter steps between the page, cards and tiles, and a thin line round every card.
+- Changed (branch Absencium-ai, CI green `46373807794`, Batch 46.11): events you add in the planner can now be opened to edit or delete (Undo offered).
+- Changed (branch Absencium-ai, CI green `46373911110`, Batch 46.12): notes can be pinned to the top of their folder (select, then Pin).
+- Changed (branch Absencium-ai, CI green `46374445076`, Batch 46.13): Home, Next up shows "Starts in 25 min" for a lecture today.
+- Changed (branch Absencium-ai, CI green `46374497565`, Batch 46.14): the Trash can be filtered by kind.
+- Changed (branch Absencium-ai, CI green `46377051074`, Batch 46.15): the syllabus has Expand all and Collapse all.
+- Changed (branch Absencium-ai, CI green `46377073514`, Batch 46.16): a folder's notes can be sorted by Newest or Recently edited.
+- Changed (branch Absencium-ai, CI green `46377110532`, Batch 46.17): the Calendar has a Today pill when you are away from today.
+- Changed (branch Absencium-ai, CI green `46377145240`, Batch 46.18): Add note starts on the subject used for the last note.
+- Changed (branch Absencium-ai, CI green `46377176921`, Batch 46.19): Home shows how many absences still have no notes.
+- Changed (branch Absencium-ai, CI green `46423121131`, Batch 46.20): a note can be copied as text or duplicated from its menu.
+- Changed (branch Absencium-ai, CI green `46423167951`, Batch 46.21): the Drafts shortcut shows how many drafts there are.
+- Changed (branch Absencium-ai, CI green `46423242006`, Batch 46.22): tapping the open tab scrolls it to the top.
+- Changed (branch Absencium-ai, CI green `46425946687`, Batch 46.23): the flashcard grade buttons show when the card would come back.
+- Changed (branch Absencium-ai, CI green `46425946687`, Batch 46.24): the Settings cards show their current state.
+- Changed (branch Absencium-ai, CI green `46425946687`, Batch 46.25): calendar day cells are read out in full by a screen reader.
+- Changed (branch Absencium-ai, CI green `46425946687`, Batch 46.26): search results show the words around the match, and tags and subject names find notes.
+- Changed (branch Absencium-ai, CI green `46497915443`, Batch 46.27): the Pomodoro focus and break lengths can be chosen and are remembered.
+- Changed (branch Absencium-ai, CI green `46498060614`, Batch 46.28): a flashcard can be changed by tapping it in the list.
+- Changed (branch Absencium-ai, CI green `46498060614`, Batch 46.29): the syllabus status mark is easier to tap.
+- Changed (branch Absencium-ai, CI green `46499013626`, Batch 46.30): the planner form keeps what was typed when the phone is turned.
+- Changed (branch Absencium-ai, CI green `46501750902`, Batch 46.31): Done on the keyboard saves the planner form.
+- Changed (branch Absencium-ai, CI green `46501984043`, Batch 46.32): Home shows a quiet line with the time of the last backup.
+- Changed (branch Absencium-ai, CI green `46502053192`, Batch 46.33): Search offers the last words searched as chips, kept in memory only.
+- Changed (branch Absencium-ai, CI green `46502308997`, Batch 46.34): the opened syllabus rows stay open when the phone is turned.
+- Changed (branch Absencium-ai, CI green `46502461657`, Batch 46.35): the syllabus keeps its opened rows when leaving and coming back, in memory only.
+- Changed (branch Absencium-ai, CI green `46502598065`, Batch 46.36): the exam reminder and the low-attendance alert can be set to another hour.
+- Fixed (branch Absencium-ai, CI green `46696701357`, Batch 46.37): the Trash preview showed a square bottom edge and faint text on Liquid Glass; dialogs keep round corners while resizing and the frosted dialog reads better.
+- Changed (branch Absencium-ai, CI green `46933176684`, Batch 46.38): Search also finds syllabus topics and flashcards.
+- Added (branch Absencium-ai, CI green `46933245619`, Batch 46.39): the Timetable can copy a whole day, or one lecture, onto other weekdays.
+- Added (branch Absencium-ai, CI green `47035143557`, Batch 46.40): holding a day in the calendar grid offers All present and All absent for that day.
+- Added (branch Absencium-ai, CI green `47036613480`, Batch 47.1, row 7.6): Past attendance popup in the Calendar tab fills earlier days from the timetable with a preview and Undo.
+- Added (branch Absencium-ai, CI green `47036663090`, Batch 47.2, row 6.13): the Add a lecture page can save one time and carry on with the same subject for another day and time.
+- Fixed (branch Absencium-ai, CI green `47051413213`, Batch 47.3): the hold-a-day menu in the calendar is solid and readable, using the app's menu.
+- Added (branch Absencium-ai, CI green `47051688936`, Batch 47.4, row 7.4): Attendance insights shows each subject's last six months as small bars and counts excused days.
+- Added (branch Absencium-ai, CI green `47081141290`, Batch 48.1, rows 7.2 and 7.4): Bunked and Extra class attendance statuses, counted in every percentage and shown in the insights.
+- Added (branch Absencium-ai, CI green `47081343011`, Batch 48.2, row 7.3): practicals and labs can count as several lectures, and a class can count by its length, in Settings, General.
+- Added (branch Absencium-ai, CI green `47134173181`, Batch 48.3, row 7.5): optional semester dates in Settings, General; attendance counts only inside them, and the insights show what is left until the semester ends.
+- Fixed (branch Absencium-ai, CI green `47134173181`, Batch 48.3): the first run failed to compile (`GeneralSettingsScreen.kt:129`, missing `setValue` import); added the import.
+- Added (branch Absencium-ai, CI green `47134332398`, Batch 48.4, rows 7.2 and 7.8): an Attend-more what-if beside Miss-more on one shared calculator; a day made a holiday after marking no longer counts; duplicate holidays on one date are ignored.
+- Changed (branch Absencium-ai, CI green `47269896693`, Batch 49.1, row 5.3): one app clock (`AppClock`) for today, now and the time zone across the app.
+- Fixed (branch Absencium-ai, CI green `47269971722`, Batch 49.2, row 5.5): the study timers keep running by the clock and survive rotation and the app being closed in the background.
+- Added (branch Absencium-ai, CI green `47270053895`, Batch 49.3, row 5.6): a notification channel for each kind of reminder, and an opt-in exact-alarm setting; semester dates now travel in backups.
+- Added (branch Absencium-ai, CI green `47270312055`, Batch 49.4, row 5.9): a Reduce motion switch in Settings, General that also follows Android's "Remove animations", Battery Saver and a hot phone; no bounce and no looping animations.
+- Added (branch Absencium-ai, CI green `47270312055`, Batch 49.5, row 5.7): one permission explainer with a button to the app's settings, used for blocked notifications and the microphone.
+- Added (branch Absencium-ai, CI green `47270354867`, Batch 49.6, rows 5.7 and 5.9): motion calms itself in Battery Saver and when the phone is hot; the microphone has the permission card.
+- Added (branch Absencium-ai, CI green `47274588597`, Batch 49.7, rows 7.9 and 5.6): the Home attendance card opens the Log attendance popup, which can be dragged up to about 85 % of the screen to show the latest marked days; `docs/ROADMAP.md` lists the Android-version features.
+- Added (branch Absencium-ai, CI green `47316068615`, Batch 49.8, row 7.5): the Semester archive saves a snapshot of the attendance counts and compares past semesters, with the change in points since the one before; in Settings, General.
+- Added (branch Absencium-ai, CI green `47316231597`, Batch 49.9, row 5.8): Custom colours in Settings, Appearance: pick a theme from hex codes with a live preview.
+- Added (branch Absencium-ai, CI green `47316547765`, Batch 49.10, rows 7.1 and 7.7): tests for the leap day, month ends, the new year and rounding in attendance.
+- Fixed (branch Absencium-ai, CI green `47316611217`, Batch 49.11, row 5.5): text typed in the subject, timetable, exam, flashcard, syllabus and profile forms is kept when Android closes the app in the background.
+- Added (branch Absencium-ai, CI green `47316898812`, Batch 49.12, row 7.9): the Profile attendance cards open an attendance log popup that can be dragged up to about 85 % of the screen.
+- Added (branch Absencium-ai, CI green `47316986752`, Batch 49.13, row 5.9): a Subtle haptics switch that keeps only the lightest tick.
+- Changed (branch Absencium-ai, CI green `47317136422`, Batch 49.14, rows 5.9 and 5.4): short transitions are quick when motion is calmed; Edit profile asks before discarding typed changes.
+- Added (branch Absencium-ai, CI green `47317234877`, Batch 49.15, row 5.1): choose the first day of the week in Settings, General; the calendar and weekly figures follow it.
+- Added (branch Absencium-ai, CI green `47317330502`, Batch 49.16, row 7.8): Attendance insights can skip the lectures that fall on exam days in the what-if.
+- Added (branch Absencium-ai, CI green `47400102724`, Batch 49.17, row 5.7): Settings, Storage explains a notes folder that can no longer be opened and offers to choose it again; a blocked microphone in the note editor explains itself.
+- Changed (branch Absencium-ai, 051226, Step 16): stable README and v1.0.0 release notes rewritten for Android 9+ with reminders, the Vault tools, the AI hub and the real permission list; stable export checked.
