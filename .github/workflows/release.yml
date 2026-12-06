@@ -75,6 +75,10 @@ jobs:
           [ -n "$KEY_PASSWORD" ] || { echo "::error::The secret ABSENCIUM_KEY_PASSWORD is empty or missing."; exit 1; }
           [ -n "$CERT" ] || { echo "::error::Set the repository variable ABSENCIUM_CERT_SHA256 (the expected certificate SHA-256)."; exit 1; }
           jks="$RUNNER_TEMP/absencium.jks"
+          clean=$(printf '%s' "$ABSENCIUM_KEYSTORE_B64" | tr -d ' \r\n')
+          echo "Secret length: ${#clean} characters (a multiple of 4 is expected, remainder ${#clean}%4=$(( ${#clean} % 4 )))."
+          bad=$(printf '%s' "$clean" | tr -d 'A-Za-z0-9+/=' | od -An -tx1 | tr -s ' \n' ' ')
+          [ -z "${bad// /}" ] || echo "Characters outside the base64 alphabet, as hex codes: $bad"
           printf '%s' "$ABSENCIUM_KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > "$jks" 2> "$RUNNER_TEMP/b64.txt" || { echo "::error::ABSENCIUM_KEYSTORE_BASE64 is not valid base64 (encode the .jks with: base64 -w0 keystore.jks)."; exit 1; }
           [ -s "$jks" ] || { echo "::error::ABSENCIUM_KEYSTORE_BASE64 decodes to an empty file."; exit 1; }
           # Only the lengths and the two-byte format header are printed; the header is not secret.
