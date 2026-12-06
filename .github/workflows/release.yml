@@ -122,7 +122,7 @@ jobs:
           # The stable build is split by CPU: app-arm64-v8a-release.apk, app-armeabi-v7a-release.apk and app-x86_64-release.apk.
           mkdir out
           shopt -s nullglob
-          files=(app/build/outputs/apk/release/app-*-release.apk app/build/outputs/apk/release/app-release.apk)
+          files=(app/build/outputs/apk/release/app-*release.apk)   # matches the per-CPU files and a single app-release.apk; a glob, so a missing file is dropped
           [ ${#files[@]} -gt 0 ] || { echo "::error::No release APK was built."; exit 1; }
           want=$(echo "${{ vars.ABSENCIUM_CERT_SHA256 }}" | tr -d ': ' | tr 'A-F' 'a-f')
           for f in "${files[@]}"; do
